@@ -623,7 +623,7 @@
                   },
                   "patterns": [
                     { "include": "#insertions" },
-                    { "include": "cards" },
+                    { "include": "#cards" },
                     { "include": "#dep-parameters" },
                     { "include": "#inf-parameters" }
                   ]
@@ -648,7 +648,7 @@
               },
               "patterns": [
                 { "include": "#insertions" },
-                { "include": "cards" },
+                { "include": "#cards" },
                 { "include": "#dep-parameters" },
                 { "include": "#error-words" }
               ]
@@ -656,14 +656,14 @@
           ]
         },
         {
-          "begin": "\\S+",
+          "begin": "\\b(bustep|butot|daystep|daytot|decstep|dectot|actstep|acttot)\\b",
           "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
           "beginCaptures": {
             "0": { "name": "string.quoted.property.serpent" }
           },
           "patterns": [
             { "include": "#insertions" },
-            { "include": "cards" },
+            { "include": "#cards" },
             { "include": "#dep-parameters" },
             { "include": "#inf-parameters" }
           ]
@@ -1274,7 +1274,7 @@
               "patterns": [
                 { "include": "#insertions" },
                 { "include": "#cards" },
-                { "include": "div-properties" }
+                { "include": "#div-properties" }
               ]
             }
           ]

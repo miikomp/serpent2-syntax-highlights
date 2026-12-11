@@ -15,3 +15,5 @@
 - `set` options that take universe, material, surface or cell names now colour them accordingly
 - `set` options that take nuclides colour them like the `mat` card
 - `set` options that take files or libraries colour them like the `include` card
+- `dep` burnup steps are coloured as numbers
+- `div` options are coloured
