@@ -1640,6 +1640,68 @@
     "lat-card": {
       "patterns": [
         {
+          "begin": "\\b(lat)\\s+(\\S+)\\s+(?:(1|2|3|14)((?:\\s+[-+.0-9]\\S*){5})|(11|12|13)((?:\\s+[-+.0-9]\\S*){9})|(6|7|8)((?:\\s+[-+.0-9]\\S*){3})|(15|16|17)((?:\\s+[-+.0-9]\\S*){6}))(?!\\S)",
+          "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
+          "beginCaptures": {
+            "1": { "name": "string.regexp.controlword.serpent" },
+            "2": { "name": "keyword.control.universe.serpent" },
+            "3": { "name": "string.quoted.property.serpent" },
+            "4": { "name": "number.parameter.serpent" },
+            "5": { "name": "string.quoted.property.serpent" },
+            "6": { "name": "number.parameter.serpent" },
+            "7": { "name": "string.quoted.property.serpent" },
+            "8": { "name": "number.parameter.serpent" },
+            "9": { "name": "string.quoted.property.serpent" },
+            "10": { "name": "number.parameter.serpent" }
+          },
+          "patterns": [
+            { "include": "#insertions" },
+            { "include": "#cards" },
+            { "include": "#lat-elements" }
+          ]
+        },
+        {
+          "begin": "\\b(lat)\\s+(\\S+)\\s+(9)((?:\\s+[-+.0-9]\\S*){3})(?!\\S)",
+          "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
+          "beginCaptures": {
+            "1": { "name": "string.regexp.controlword.serpent" },
+            "2": { "name": "keyword.control.universe.serpent" },
+            "3": { "name": "string.quoted.property.serpent" },
+            "4": { "name": "number.parameter.serpent" }
+          },
+          "patterns": [
+            { "include": "#insertions" },
+            { "include": "#cards" },
+            {
+              "match": "([-+.0-9]\\S*)\\s+(\\S+)",
+              "captures": {
+                "1": { "name": "number.parameter.serpent" },
+                "2": { "name": "keyword.control.universe.serpent" }
+              }
+            },
+            { "include": "#lat-elements" }
+          ]
+        },
+        {
+          "begin": "\\b(lat)\\s+(\\S+)\\s+(4)((?:\\s+[-+.0-9]\\S*){3})(?!\\S)",
+          "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
+          "beginCaptures": {
+            "1": { "name": "string.regexp.controlword.serpent" },
+            "2": { "name": "keyword.control.universe.serpent" },
+            "3": { "name": "string.quoted.property.serpent" },
+            "4": { "name": "number.parameter.serpent" }
+          },
+          "patterns": [
+            { "include": "#insertions" },
+            { "include": "#cards" },
+            {
+              "match": "^\\s*(?:[-+.0-9]\\S*\\s+){2}[-+.0-9]\\S*",
+              "name": "number.parameter.serpent"
+            },
+            { "include": "#lat-elements" }
+          ]
+        },
+        {
           "begin": "\\b(lat)\\b",
           "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
           "beginCaptures": {
@@ -3950,6 +4012,19 @@
         {
           "match": "\\S+",
           "name": "entity.name.type.material.serpent"
+        }
+      ]
+    },
+
+    "lat-elements": {
+      "patterns": [
+        {
+          "match": "(?<!\\S)\\.+(?!\\S)",
+          "name": "punctuation.definition.tag.undefined.serpent"
+        },
+        {
+          "match": "\\S+",
+          "name": "keyword.control.universe.serpent"
         }
       ]
     },
