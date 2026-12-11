@@ -3346,7 +3346,7 @@
     "trans-patterns": {
       "patterns": [
         {
-          "begin": "\\b(S)\\b",
+          "begin": "(?i)\\b(s)\\b",
           "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
           "beginCaptures": {
             "1": { "name": "string.quoted.property.serpent" }
@@ -3360,53 +3360,13 @@
                 "1": { "name": "variable.surfname.serpent" }
               },
               "patterns": [
-                { "include": "#insertions" },
-                { "include": "#cards" },
-                {
-                  "match": "\\b(rot)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                {
-                  "match": "\\b(tlim)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                { "include": "#inf-parameters" }
+                { "include": "#trans-tail" }
               ]
             }
           ]
         },
         {
-          "begin": "\\b(F)\\b",
-          "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
-          "beginCaptures": {
-            "1": { "name": "string.quoted.property.serpent" }
-          },
-          "patterns": [
-            { "include": "#insertions" },
-            {
-              "begin": "(\\S+)",
-              "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
-              "beginCaptures": {
-                "1": { "name": "keyword.cellname.serpent" }
-              },
-              "patterns": [
-                { "include": "#insertions" },
-                { "include": "#cards" },
-                {
-                  "match": "\\b(rot)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                {
-                  "match": "\\b(tlim)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                { "include": "#inf-parameters" }
-              ]
-            }
-          ]
-        },
-        {
-          "begin": "\\b(U)\\b",
+          "begin": "(?i)\\b(u|l)\\b",
           "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
           "beginCaptures": {
             "1": { "name": "string.quoted.property.serpent" }
@@ -3420,23 +3380,13 @@
                 "1": { "name": "keyword.control.universe.serpent" }
               },
               "patterns": [
-                { "include": "#insertions" },
-                { "include": "#cards" },
-                {
-                  "match": "\\b(rot)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                {
-                  "match": "\\b(tlim)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                { "include": "#inf-parameters" }
+                { "include": "#trans-tail" }
               ]
             }
           ]
         },
         {
-          "begin": "\\b(L)\\b",
+          "begin": "(?i)\\b(f)\\b",
           "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
           "beginCaptures": {
             "1": { "name": "string.quoted.property.serpent" }
@@ -3447,26 +3397,16 @@
               "begin": "(\\S+)",
               "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
               "beginCaptures": {
-                "1": { "name": "constant.numeric.latname.serpent" }
+                "1": { "name": "keyword.cellname.serpent" }
               },
               "patterns": [
-                { "include": "#insertions" },
-                { "include": "#cards" },
-                {
-                  "match": "\\b(rot)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                {
-                  "match": "\\b(tlim)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                { "include": "#inf-parameters" }
+                { "include": "#trans-tail" }
               ]
             }
           ]
         },
         {
-          "begin": "\\b(D)\\b",
+          "begin": "(?i)\\b(d)\\b",
           "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
           "beginCaptures": {
             "1": { "name": "string.quoted.property.serpent" }
@@ -3480,23 +3420,13 @@
                 "1": { "name": "constant.numeric.detmeshname.serpent" }
               },
               "patterns": [
-                { "include": "#insertions" },
-                { "include": "#cards" },
-                {
-                  "match": "\\b(rot)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                {
-                  "match": "\\b(tlim)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                { "include": "#inf-parameters" }
+                { "include": "#trans-tail" }
               ]
             }
           ]
         },
         {
-          "begin": "\\b(SR)\\b",
+          "begin": "(?i)\\b(sr)\\b",
           "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
           "beginCaptures": {
             "1": { "name": "string.quoted.property.serpent" }
@@ -3510,21 +3440,59 @@
                 "1": { "name": "constant.numeric.sourcename.serpent" }
               },
               "patterns": [
-                { "include": "#insertions" },
-                { "include": "#cards" },
-                {
-                  "match": "\\b(rot)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                {
-                  "match": "\\b(tlim)\\b",
-                  "name": "string.quoted.property.serpent"
-                },
-                { "include": "#inf-parameters" }
+                { "include": "#trans-tail" }
               ]
             }
           ]
+        },
+        {
+          "begin": "(?i)\\b(ww)\\b",
+          "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
+          "beginCaptures": {
+            "1": { "name": "string.quoted.property.serpent" }
+          },
+          "patterns": [
+            { "include": "#insertions" },
+            {
+              "begin": "(\\S+)",
+              "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
+              "beginCaptures": {
+                "1": { "name": "constant.numeric.wwmeshname.serpent" }
+              },
+              "patterns": [
+                { "include": "#trans-tail" }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "(?i)\\b(gpl|mpl)\\b",
+          "end": "(?=\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)",
+          "beginCaptures": {
+            "1": { "name": "string.quoted.property.serpent" }
+          },
+          "patterns": [
+            { "include": "#trans-tail" }
+          ]
         }
+      ]
+    },
+    "trans-tail": {
+      "patterns": [
+        { "include": "#insertions" },
+        { "include": "#cards" },
+        {
+          "match": "\\b(name)\\s+(\\S+)",
+          "captures": {
+            "1": { "name": "string.quoted.property.serpent" },
+            "2": { "name": "constant.numeric.transname.serpent" }
+          }
+        },
+        {
+          "match": "\\b(rot|tlim)\\b",
+          "name": "string.quoted.property.serpent"
+        },
+        { "include": "#inf-parameters" }
       ]
     },
 
@@ -3552,7 +3520,7 @@
               "patterns": [
                 { "include": "#insertions" },
                 { "include": "#cards" },
-                { "include": "trans-patterns" }
+                { "include": "#trans-patterns" }
               ]
             }
           ]

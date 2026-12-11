@@ -11,3 +11,4 @@
 - `fill UNI` entries are now recognised inside `pin`, `nest` and `particle` cards
 - Surface types in nests are coloured correctly
 - Lattice elements are coloured as universes and `...` placeholders are greyed out
+- `trans` types are case-insensitive, `gpl`/`mpl`/`ww` types are recognised, and `transb` is coloured
