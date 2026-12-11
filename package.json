@@ -2,7 +2,7 @@
   "name": "serpent-2-syntax-highlighting",
   "displayName": "Serpent 2 Syntax Highlighting",
   "publisher": "miikomp",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "engines": {
     "vscode": "^1.23.0"
   },

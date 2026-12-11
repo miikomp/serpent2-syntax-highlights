@@ -14,4 +14,8 @@ Below is a screenshot of an example from the [Serpent 2 wiki tutorial](https://s
 # Installation
 
 1. Clone this repository
-2. See instructions [here](https://stackoverflow.com/questions/50714638/install-extension-from-a-specific-repo-branch-on-github)
+2. Install vsce: `npm install -g @vscode/vsce`
+3. Package it: `vsce package` (creates `serpent-2-syntax-highlighting-<version>.vsix`)
+4. Install it: in VS Code run **Extensions: Install from VSIX...** from the command palette and pick the file or `code --install-extension serpent-2-syntax-highlighting-<version>.vsix`
+
+On WSL, install through the GUI as above rather than `code --install-extension` from a WSL shell. That command installs into the WSL server, but a grammar-only extension is loaded from the Windows side, so it would not take effect.
