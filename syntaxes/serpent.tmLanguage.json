@@ -2038,6 +2038,14 @@
               "patterns": [
                 { "include": "#insertions" },
                 { "include": "#cards" },
+                { "include": "#fill-universe" },
+                { "include": "#surf-type" },
+                {
+                  "match": "^\\s*(?!%|/\\*|fill(?!\\S)|\\b(?:branch|casematrix|cell|coef|dataifc|datamesh|dep|div|disp|dtrans|ene|ftrans|fun|gplot|hisv|ifc|include|lat|mat|mesh|mflow|mix|mplot|nest|particle|pbed|phb|pin|plot|rep|resmat|sample|sens|solid|src|strans|surf|therm|tme|trans|transb|transv|umsh|utrans|voro|wwgen|wwin|set)\\b)(\\S+)",
+                  "captures": {
+                    "1": { "name": "entity.name.type.material.serpent" }
+                  }
+                },
                 { "include": "#inf-parameters" }
               ]
             }
@@ -2070,7 +2078,8 @@
               "patterns": [
                 { "include": "#insertions" },
                 { "include": "#cards" },
-                { "include": "#mat-alternation" }
+                { "include": "#fill-universe" },
+                { "include": "#mat-radius" }
               ]
             }
           ]
@@ -2219,21 +2228,8 @@
               "patterns": [
                 { "include": "#insertions" },
                 { "include": "#cards" },
-                {
-                  "patterns": [
-                    {
-                      "match": "(\\S+)\\s+(\\S+)",
-                      "captures": {
-                        "1": { "name": "entity.name.type.material.serpent" },
-                        "2": { "name": "number.parameter.serpent" }
-                      }
-                    },
-                    {
-                      "match": "\\S+",
-                      "name": "entity.name.type.material.serpent"
-                    }
-                  ]
-                }
+                { "include": "#fill-universe" },
+                { "include": "#mat-radius" }
               ]
             }
           ]
@@ -3926,6 +3922,44 @@
           }
         },
         { "include": "#error-words" }
+      ]
+    },
+
+    "fill-universe": {
+      "patterns": [
+        {
+          "match": "(?<!\\S)(fill)\\s+(\\S+)(?:\\s+([-+]?[0-9.]\\S*))?",
+          "captures": {
+            "1": { "name": "string.quoted.property.serpent" },
+            "2": { "name": "keyword.control.universe.serpent" },
+            "3": { "name": "number.parameter.serpent" }
+          }
+        }
+      ]
+    },
+
+    "mat-radius": {
+      "patterns": [
+        {
+          "match": "(\\S+)\\s+(?!%|/\\*)(\\S+)",
+          "captures": {
+            "1": { "name": "entity.name.type.material.serpent" },
+            "2": { "name": "number.parameter.serpent" }
+          }
+        },
+        {
+          "match": "\\S+",
+          "name": "entity.name.type.material.serpent"
+        }
+      ]
+    },
+
+    "surf-type": {
+      "patterns": [
+        {
+          "match": "(?<!\\S)(?:px|py|pz|plane|mplane|cylx|cyly|cylz|cyl|cylv|ckx|cky|ckz|rcc|sph|cone|quadratic|inf|torx|tory|torz|tric|sqc|rect|hexxc|hexyc|hexxprism|hexyprism|hexxap|hexyap|octa|dode|cube|cuboid|box|ppd|pad|cross|gcross|involute|poly|usr)(?!\\S)",
+          "name": "string.quoted.property.serpent"
+        }
       ]
     },
 

@@ -7,3 +7,6 @@
 - Modified for 2.2.3
 
 - Fixed material nuclide highlighting to work correctly for metastable nuclide identifiers
+
+- `fill UNI` entries are now recognised inside `pin`, `nest` and `particle` cards.
+- Surface types in nests are coloured correctly.
